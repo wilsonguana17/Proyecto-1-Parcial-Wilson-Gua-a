@@ -549,3 +549,26 @@ cat "$(ls -td results/4cars_laps/* | head -1)/resumen_4cars.csv"
 ~~~
 
 Four CSV lap logs and `resumen_4cars.csv` are saved under `results/4cars_laps/<timestamp>/`. This recorded configuration runs **V3.9 on all four cars** using independent LiDAR/odometry/drive topics; its dedicated opponent-overtaking mode is **disabled** (`pass_enabled=false`). The timer counts completed laps, not collisions or successful passes.
+
+### Alternative run: original Sepang track (no static obstacles)
+
+To repeat the **same four-car, synchronized, ten-lap experiment** on the original map, generate a separate simulator config; the existing five-obstacle setup remains unchanged:
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+python3 scripts/configure_sepang_4cars_original.py --workspace ~/F1Tenth-4Cars
+~~~
+
+Restart the simulator using the **original** map configuration:
+
+~~~bash
+cd ~/F1Tenth-4Cars
+source /opt/ros/humble/setup.bash
+source install/local_setup.bash
+ros2 launch f1tenth_gym_ros gym_bridge_launch.py \
+  config:="$HOME/F1Tenth-4Cars/src/f1tenth_gym_ros/config/sim_4cars_original.yaml" \
+  num_agent:=4 open_foxglove:=false
+~~~
+
+Then run the **same RViz, English four-car timer, and synchronized V3.9 gate** shown above, in that order. The other three cars remain moving obstacles; only the five added *static* obstacles are removed. Start the timer before pressing Enter on the gate. Results are written in a new `results/4cars_laps/<timestamp>/` folder. This alternative is an execution procedure, not a claimed race result.
+
