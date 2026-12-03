@@ -549,3 +549,26 @@ cat "$(ls -td results/4cars_laps/* | head -1)/resumen_4cars.csv"
 ~~~
 
 Se generan cuatro CSV de vueltas y el archivo `resumen_4cars.csv` en `results/4cars_laps/<fecha_hora>/`. Esta configuración comprobada utiliza **V3.9 en los cuatro carros** con tópicos LiDAR, odometría y conducción independientes; el modo específico de adelantamiento está **desactivado** (`pass_enabled=false`). El cronómetro registra vueltas completas, pero no detecta colisiones ni acredita adelantamientos.
+
+### Prueba alternativa: Sepang original (sin obstáculos estáticos)
+
+Para repetir **la misma carrera de cuatro carros, salida sincronizada y diez vueltas** en el mapa original, crea una configuración independiente; el mapa anterior de cinco obstáculos se conserva:
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+python3 scripts/configure_sepang_4cars_original.py --workspace ~/F1Tenth-4Cars
+~~~
+
+Reinicia el simulador con la configuración del mapa **original**:
+
+~~~bash
+cd ~/F1Tenth-4Cars
+source /opt/ros/humble/setup.bash
+source install/local_setup.bash
+ros2 launch f1tenth_gym_ros gym_bridge_launch.py \
+  config:="$HOME/F1Tenth-4Cars/src/f1tenth_gym_ros/config/sim_4cars_original.yaml" \
+  num_agent:=4 open_foxglove:=false
+~~~
+
+Después ejecuta **los mismos RViz, cronómetro de cuatro carros en inglés y sincronizador V3.9** indicados arriba, en ese orden. Los otros tres vehículos siguen siendo obstáculos *dinámicos*; solamente desaparecen los cinco obstáculos *estáticos* añadidos al mapa. Inicia el cronómetro antes de presionar Enter en el sincronizador. Los tiempos se guardarán en una nueva carpeta `results/4cars_laps/<fecha_hora>/`. Estos son pasos de ejecución, no resultados de una carrera ya realizada.
+
