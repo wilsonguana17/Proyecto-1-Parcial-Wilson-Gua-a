@@ -1,11 +1,11 @@
-# 🏎️ F1TENTH Sepang | Follow the Gap reactivo — Partes 1 y 2
+# 🏎️ F1TENTH Sepang | Follow the Gap reactivo — Partes 1, 2 y 3
 
 [English](README.md) · **Español**  
 **ROS 2 Humble · Ubuntu 22.04 · LiDAR · Dirección Ackermann**
 
-Este repositorio reúne la **parte 1 (un vehículo con Follow the Gap)** y la **parte 2 (cinco obstáculos y adelantamiento entre dos vehículos)** en Sepang, **sin una trayectoria global predefinida**. Incluye un **cronómetro de 10 vueltas**, el mapa de Sepang y un script de configuración. El controlador decide hacia dónde conducir usando el LiDAR; la odometría permite supervisar el movimiento del vehículo.
+Este repositorio reúne la **parte 1 (un vehículo)**, la **parte 2 (dos vehículos y cinco obstáculos)** y la **parte 3 (cuatro vehículos con salida sincronizada y cronómetros independientes de diez vueltas)** en Sepang, **sin una trayectoria global predefinida**. Incluye un **cronómetro de 10 vueltas**, el mapa de Sepang y un script de configuración. El controlador decide hacia dónde conducir usando el LiDAR; la odometría permite supervisar el movimiento del vehículo.
 
-**Contenido:** [Parte 1 — controlador original](#-cómo-funciona-follow-the-gap) · [Parte 2 — competencia con V3.9](#-parte-2--cinco-obstáculos-estáticos-y-un-oponente-dinámico)
+**Contenido:** [Parte 1 — controlador original](#-cómo-funciona-follow-the-gap) · [Parte 2 — competencia con V3.9](#-parte-2--cinco-obstáculos-estáticos-y-un-oponente-dinámico) · [Parte 3 — cuatro carros sincronizados](#parte-3-cuatro-vehículos-autónomos)
 
 ## 📦 Datos experimentales ROSBAG y CSV (Google Drive)
 
@@ -478,3 +478,74 @@ Para evitar vueltas falsas, comprueba que el carro se aleje de la salida, recorr
 - **Si se cuentan mal las vueltas**, reinicia simulador y contadores con los dos vehículos quietos; evita teletransportarlos durante el cronometraje.
 
 **Alcance:** proyecto validado en simulación F1Tenth; no constituye un controlador probado en un vehículo físico. La demostración original de la parte 1 se mantiene arriba.
+
+---
+
+## Parte 3: Cuatro vehículos autónomos
+
+**[▶ Ver la grabación de la carrera de cuatro vehículos y 10 vueltas (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
+
+**Requisitos:** Ubuntu 22.04, ROS 2 Humble y el simulador F1TENTH `dev-humble` de cuatro vehículos funcionando en `~/F1Tenth-4Cars`. El simulador es un workspace externo; este repositorio incluye el mapa de Sepang, el [controlador V3.9](controllers/gap_follow_sepang_v39.py), el [sincronizador de cuatro carros](scripts/start_4cars_sync.py), el [cronómetro en inglés](timing/lap_timer_sepang_4cars.py) y el [configurador](scripts/configure_sepang_4cars.py). Ejecuta los controladores **solamente mediante el sincronizador**, no en cuatro terminales adicionales.
+
+**Paso 1 — Preparar el mapa y la configuración de cuatro vehículos (solo una vez):**
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+python3 scripts/configure_sepang_4cars.py --workspace ~/F1Tenth-4Cars
+~~~
+
+**Terminal 1 — Simulador (cuatro carros y cinco obstáculos estáticos):**
+
+~~~bash
+cd ~/F1Tenth-4Cars
+source /opt/ros/humble/setup.bash
+source install/local_setup.bash
+ros2 launch f1tenth_gym_ros gym_bridge_launch.py \
+  config:="$HOME/F1Tenth-4Cars/src/f1tenth_gym_ros/config/sim_4cars.yaml" \
+  num_agent:=4 open_foxglove:=false
+~~~
+
+**Terminal 2 — RViz:**
+
+~~~bash
+source /opt/ros/humble/setup.bash
+source ~/F1Tenth-4Cars/install/local_setup.bash
+if [ -f ~/F1Tenth-4Cars/sepang_4cars.rviz ]; then
+  rviz2 -d ~/F1Tenth-4Cars/sepang_4cars.rviz
+else
+  rviz2
+fi
+~~~
+
+**Terminal 3 — Iniciar los cronómetros de 10 vueltas en inglés ANTES de mover los carros:**
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+source /opt/ros/humble/setup.bash
+source ~/F1Tenth-4Cars/install/local_setup.bash
+python3 timing/lap_timer_sepang_4cars.py
+~~~
+
+**Terminal 4 — Salida sincronizada (configuración que funcionó):**
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+source /opt/ros/humble/setup.bash
+source ~/F1Tenth-4Cars/install/local_setup.bash
+python3 scripts/start_4cars_sync.py \
+  --manual \
+  --ego-speed 8.0 \
+  --opp1-speed 5.0 \
+  --opp2-speed 5.5 \
+  --opp3-speed 6.0 \
+  --accel 2.5
+~~~
+
+Cuando aparezca `Ready 4/4`, **presiona Enter** para que los cuatro vehículos arranquen sincronizados. Para consultar los resultados de la última carrera:
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+cat "$(ls -td results/4cars_laps/* | head -1)/resumen_4cars.csv"
+~~~
+
+Se generan cuatro CSV de vueltas y el archivo `resumen_4cars.csv` en `results/4cars_laps/<fecha_hora>/`. Esta configuración comprobada utiliza **V3.9 en los cuatro carros** con tópicos LiDAR, odometría y conducción independientes; el modo específico de adelantamiento está **desactivado** (`pass_enabled=false`). El cronómetro registra vueltas completas, pero no detecta colisiones ni acredita adelantamientos.
