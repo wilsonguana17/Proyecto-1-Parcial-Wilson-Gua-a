@@ -1,11 +1,11 @@
-# 🏎️ F1TENTH Sepang | Reactive Follow the Gap — Parts 1 & 2
+# 🏎️ F1TENTH Sepang | Reactive Follow the Gap — Parts 1, 2 & 3
 
 **English** · [Español](README_ES.md)  
 **ROS 2 Humble · Ubuntu 22.04 · LiDAR · Ackermann steering**
 
-This repository contains **Part 1 (single-car Follow the Gap)** and **Part 2 (five obstacles plus two-car dynamic overtaking)** on Sepang, without a predefined global racing line. The project includes a **10-lap timer**, Sepang map, and setup script. The controller uses current LiDAR measurements to steer and odometry to monitor vehicle motion.
+This repository contains **Part 1 (one car)**, **Part 2 (two cars and five obstacles)**, and **Part 3 (four cars with a synchronized start and independent ten-lap timers)** on Sepang, without a predefined global racing line. The project includes a **10-lap timer**, Sepang map, and setup script. The controller uses current LiDAR measurements to steer and odometry to monitor vehicle motion.
 
-**Contents:** [Part 1 — original controller](#-how-follow-the-gap-works) · [Part 2 — competition controller V3.9](#-part-2--five-static-obstacles-and-one-dynamic-opponent)
+**Contents:** [Part 1 — original controller](#-how-follow-the-gap-works) · [Part 2 — competition controller V3.9](#-part-2--five-static-obstacles-and-one-dynamic-opponent) · [Part 3 — four synchronized cars](#part-3-four-autonomous-cars)
 
 ## 📦 ROSBAG and CSV datasets (Google Drive)
 
@@ -478,3 +478,74 @@ To avoid false counts, a completed lap must satisfy the start-area rearming dist
 - **If counting is incorrect**, restart the simulator and both lap timers from stationary starting poses; do not teleport during a timed run.
 
 **Scope:** F1Tenth simulation only. The original Part 1 demonstration remains available above.
+
+---
+
+## Part 3: Four autonomous cars
+
+**[▶ Watch the four-car 10-lap race recording (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
+
+**Requirements:** Ubuntu 22.04, ROS 2 Humble, and the working four-agent `dev-humble` F1TENTH simulator in `~/F1Tenth-4Cars`. The simulator is a separate workspace; this repository contains the Sepang map, [V3.9 controller](controllers/gap_follow_sepang_v39.py), [four-car start gate](scripts/start_4cars_sync.py), [four-car lap timer](timing/lap_timer_sepang_4cars.py), and [setup helper](scripts/configure_sepang_4cars.py). Run the controller **only once through the gate**; do not start four extra controllers.
+
+**Step 1 — Prepare the map and four-car configuration (once):**
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+python3 scripts/configure_sepang_4cars.py --workspace ~/F1Tenth-4Cars
+~~~
+
+**Terminal 1 — Simulator (four cars and five static obstacles):**
+
+~~~bash
+cd ~/F1Tenth-4Cars
+source /opt/ros/humble/setup.bash
+source install/local_setup.bash
+ros2 launch f1tenth_gym_ros gym_bridge_launch.py \
+  config:="$HOME/F1Tenth-4Cars/src/f1tenth_gym_ros/config/sim_4cars.yaml" \
+  num_agent:=4 open_foxglove:=false
+~~~
+
+**Terminal 2 — RViz:**
+
+~~~bash
+source /opt/ros/humble/setup.bash
+source ~/F1Tenth-4Cars/install/local_setup.bash
+if [ -f ~/F1Tenth-4Cars/sepang_4cars.rviz ]; then
+  rviz2 -d ~/F1Tenth-4Cars/sepang_4cars.rviz
+else
+  rviz2
+fi
+~~~
+
+**Terminal 3 — Start the English 10-lap timers BEFORE moving the cars:**
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+source /opt/ros/humble/setup.bash
+source ~/F1Tenth-4Cars/install/local_setup.bash
+python3 timing/lap_timer_sepang_4cars.py
+~~~
+
+**Terminal 4 — Four-car synchronized start (tested configuration):**
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+source /opt/ros/humble/setup.bash
+source ~/F1Tenth-4Cars/install/local_setup.bash
+python3 scripts/start_4cars_sync.py \
+  --manual \
+  --ego-speed 8.0 \
+  --opp1-speed 5.0 \
+  --opp2-speed 5.5 \
+  --opp3-speed 6.0 \
+  --accel 2.5
+~~~
+
+When `Ready 4/4` appears, **press Enter** for the synchronized start. To inspect the latest lap results after the run:
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+cat "$(ls -td results/4cars_laps/* | head -1)/resumen_4cars.csv"
+~~~
+
+Four CSV lap logs and `resumen_4cars.csv` are saved under `results/4cars_laps/<timestamp>/`. This recorded configuration runs **V3.9 on all four cars** using independent LiDAR/odometry/drive topics; its dedicated opponent-overtaking mode is **disabled** (`pass_enabled=false`). The timer counts completed laps, not collisions or successful passes.
