@@ -484,14 +484,17 @@ Para evitar vueltas falsas, comprueba que el carro se aleje de la salida, recorr
 
 ## Parte 3: Cuatro vehículos autónomos
 
-### 🎬 Video editado — Cuatro carros, Sepang con cinco obstáculos estáticos
+### 🎬 1. Sepang original — cuatro vehículos sin obstáculos estáticos
 
-[![Ver la carrera editada de cuatro carros en Sepang con cinco obstáculos](https://img.youtube.com/vi/V8UXPjtvdic/hqdefault.jpg)](https://youtu.be/V8UXPjtvdic)
+[![Ver cuatro vehículos en Sepang original sin obstáculos estáticos](https://img.youtube.com/vi/VDkZ6miVLaA/hqdefault.jpg)](https://youtu.be/VDkZ6miVLaA)
 
-**[▶ Ver la demostración editada en YouTube](https://youtu.be/V8UXPjtvdic)** — Haz clic en la miniatura para reproducir el video.
+**[▶ Ver la carrera de cuatro vehículos sin obstáculos estáticos en YouTube](https://youtu.be/VDkZ6miVLaA)**
 
+### 🎬 2. Sepang — cuatro vehículos con cinco obstáculos estáticos
 
-**[▶ Ver la grabación de la carrera de cuatro vehículos y 10 vueltas (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
+[![Ver la carrera editada de cuatro vehículos con cinco obstáculos estáticos](https://img.youtube.com/vi/V8UXPjtvdic/hqdefault.jpg)](https://youtu.be/V8UXPjtvdic)
+
+**[▶ Ver el video editado con cinco obstáculos en YouTube](https://youtu.be/V8UXPjtvdic)**
 
 **Requisitos:** Ubuntu 22.04, ROS 2 Humble y el simulador F1TENTH `dev-humble` de cuatro vehículos funcionando en `~/F1Tenth-4Cars`. El simulador es un workspace externo; este repositorio incluye el mapa de Sepang, el [controlador V3.9](controllers/gap_follow_sepang_v39.py), el [sincronizador de cuatro carros](scripts/start_4cars_sync.py), el [cronómetro en inglés](timing/lap_timer_sepang_4cars.py) y el [configurador](scripts/configure_sepang_4cars.py). Ejecuta los controladores **solamente mediante el sincronizador**, no en cuatro terminales adicionales.
 
@@ -560,17 +563,6 @@ Se generan cuatro CSV de vueltas y el archivo `resumen_4cars.csv` en `results/4c
 
 ### Prueba alternativa: Sepang original (sin obstáculos estáticos)
 
-
-#### 🎬 Proyecto Parte 3 — 4 vehículos sin obstáculos estáticos (evidencia en video)
-
-[![Proyecto Parte 3 – Cuatro vehículos en Sepang original sin obstáculos estáticos](https://img.youtube.com/vi/VDkZ6miVLaA/hqdefault.jpg)](https://youtu.be/VDkZ6miVLaA)
-
-**[▶ Ver el video de la Parte 3 en YouTube](https://youtu.be/VDkZ6miVLaA)** — Haz clic en la miniatura para reproducirlo.
-
-
-**[▶ Evidencia en video proporcionada para la prueba en pista original (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
-
-> Nota: Es el mismo archivo de Drive enlazado en la prueba anterior de cuatro vehículos. No se ha verificado independientemente que la grabación corresponda a las dos configuraciones de pista.
 
 Para repetir **la misma carrera de cuatro carros, salida sincronizada y diez vueltas** en el mapa original, crea una configuración independiente; el mapa anterior de cinco obstáculos se conserva:
 
