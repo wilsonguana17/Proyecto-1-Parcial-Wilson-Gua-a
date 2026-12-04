@@ -552,6 +552,11 @@ Four CSV lap logs and `resumen_4cars.csv` are saved under `results/4cars_laps/<t
 
 ### Alternative run: original Sepang track (no static obstacles)
 
+
+**[▶ Video evidence supplied for the original-track experiment (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
+
+> Note: This is the same Drive file linked for the preceding four-car experiment. The linked recording has not been independently checked to distinguish the two track configurations.
+
 To repeat the **same four-car, synchronized, ten-lap experiment** on the original map, generate a separate simulator config; the existing five-obstacle setup remains unchanged:
 
 ~~~bash
