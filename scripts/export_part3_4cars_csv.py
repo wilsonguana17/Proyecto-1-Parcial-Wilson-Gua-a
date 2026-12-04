@@ -93,6 +93,8 @@ def main():
     distances = {name: 0.0 for name in TOPICS}
     for name in TOPICS:
         for kind in ("odom", "scan", "drive"):
+            if TOPICS[name][kind] not in available:
+                continue  # Light recording intentionally omits LiDAR topics.
             f = (out / f"{kind}_{name}.csv").open(
                 "w", encoding="utf-8", newline="")
             files[name, kind] = f
@@ -175,9 +177,12 @@ def main():
         print("  " + vehicle + ": " + ", ".join(
             f"{kind}={counts[TOPICS[vehicle][kind]]}"
             for kind in ("odom", "scan", "drive")))
-    missing = [t for t, count in counts.items() if count == 0]
+    missing = [t for t, count in counts.items() if t in available and count == 0]
     if missing:
         print("WARNING: No messages captured on: " + ", ".join(missing))
+    skipped = [t for t in lookup if t not in available]
+    if skipped:
+        print("Not recorded (light mode or absent topics): " + ", ".join(skipped))
     print("Next: python3 scripts/plot_part3_4cars_odometry.py " + str(out))
     print("Upload the raw 'rosbag' directory to Drive/ROSBAG,")
     print("and CSV files plus plots to Drive/CSV. No large data goes into GitHub.")
