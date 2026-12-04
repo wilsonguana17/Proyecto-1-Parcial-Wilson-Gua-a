@@ -497,6 +497,11 @@ To avoid false counts, a completed lap must satisfy the start-area rearming dist
 
 **[▶ Watch the edited five-obstacle race on YouTube](https://youtu.be/V8UXPjtvdic)**
 
+**📦 Experimental data — 4 cars with 5 static obstacles:** [ROSBAG (Google Drive)](https://drive.google.com/drive/folders/1SxOAUjMHMnN3vQPA4CzuFYq9rbxXlNS2) · [8 odometry and drive CSV files (Google Drive)](https://drive.google.com/drive/folders/1DkinC8EfR567htaxTcwEurRcsu0pCk0m).
+
+> Upload verification: the CSV folder contains 8 telemetry files. The ROSBAG folder currently shows `metadata.yaml`, but no `.db3` data file; upload the corresponding `.db3` to make the bag usable.
+
+
 **Requirements:** Ubuntu 22.04, ROS 2 Humble, and the working four-agent `dev-humble` F1TENTH simulator in `~/F1Tenth-4Cars`. The simulator is a separate workspace; this repository contains the Sepang map, [V3.9 controller](controllers/gap_follow_sepang_v39.py), [four-car start gate](scripts/start_4cars_sync.py), [four-car lap timer](timing/lap_timer_sepang_4cars.py), and [setup helper](scripts/configure_sepang_4cars.py). Run the controller **only once through the gate**; do not start four extra controllers.
 
 **Step 1 — Prepare the map and four-car configuration (once):**
@@ -589,7 +594,7 @@ Then run the **same RViz, English four-car timer, and synchronized V3.9 gate** s
 
 This run is separate from **original Sepang without obstacles**. **Do not execute** `configure_sepang_4cars.py` again when the previously working `sim_4cars.yaml` is available; the helper overwrites the file. Verify the existing config still points to `Sepang_5obs_map`.
 
-The four-car five-obstacle dataset has dedicated Google Drive folders: [Part 3 with five obstacles](https://drive.google.com/drive/folders/1Qkh-XVySEgSysToPy2g2-_Q3gF2HvDuO) · [ROSBAG](https://drive.google.com/drive/folders/1SxOAUjMHMnN3vQPA4CzuFYq9rbxXlNS2) · [CSV](https://drive.google.com/drive/folders/1DkinC8EfR567htaxTcwEurRcsu0pCk0m). The folders are ready, but contain no new race data until uploaded.
+The four-car five-obstacle dataset has dedicated Google Drive folders: [Part 3 with five obstacles](https://drive.google.com/drive/folders/1Qkh-XVySEgSysToPy2g2-_Q3gF2HvDuO) · [ROSBAG](https://drive.google.com/drive/folders/1SxOAUjMHMnN3vQPA4CzuFYq9rbxXlNS2) · [CSV](https://drive.google.com/drive/folders/1DkinC8EfR567htaxTcwEurRcsu0pCk0m). The eight lightweight CSV telemetry files are already in the CSV folder. The ROSBAG folder currently contains only `metadata.yaml`; the `.db3` recording file is still required to read or replay the ROSBAG.
 
 1. Stop any old ROS simulators and controllers. In **Terminal 1**, launch the existing five-obstacle config:
    ~~~bash
