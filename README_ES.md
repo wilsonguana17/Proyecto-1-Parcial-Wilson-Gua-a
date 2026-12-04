@@ -603,6 +603,8 @@ cd ~/Proyecto-1-Parcial-Wilson-Gua-a
 bash scripts/record_part3_4cars.sh
 ~~~
 
+**Grabación ligera recomendada cuando RViz usa renderizado por software:** utiliza `bash scripts/record_part3_4cars.sh --light` en lugar del comando anterior. Así se registran las cuatro odometrías y cuatro comandos de conducción (8 tópicos), **sin LiDAR**; el comando normal registra 12 tópicos, incluidos los cuatro LiDAR completos. No ejecutes ambos grabadores a la vez.
+
 Mantén abierta la terminal de grabación. Después inicia el cronómetro de cuatro carros y el sincronizador V3.9 en sus respectivas terminales, siguiendo los comandos anteriores. Al terminar, **presiona Ctrl+C en la terminal de grabación** para finalizar el ROSBAG y crear metadata.yaml. Los datos quedan en results/part3_4cars_original/<fecha_hora>/rosbag/.
 
 **Vista opcional en tiempo real — cuatro odometrías:** Abre otra terminal con el simulador funcionando:
@@ -628,6 +630,6 @@ python3 scripts/plot_part3_4cars_odometry.py "$RUN/CSV"
 ls "$RUN/CSV"
 ~~~
 
-Se generan 12 CSV: odom_ego/opp1/opp2/opp3, scan_ego/opp1/opp2/opp3 y drive_ego/opp1/opp2/opp3. Cada CSV de odometría incluye posición (m), orientación (rad/grados), velocidad (m/s), velocidad angular (rad/s), distancia acumulada (m) y tiempo. Los CSV de LiDAR guardan estadísticas por barrido; el ROSBAG conserva **todas las distancias de los rayos LiDAR**. Si necesitas cada rayo también en CSV, vuelve a ejecutar el exportador con --full-lidar (archivos mucho más grandes).
+Con ROSBAG completo se generan 12 CSV: odom_ego/opp1/opp2/opp3, scan_ego/opp1/opp2/opp3 y drive_ego/opp1/opp2/opp3. Con ROSBAG ligero se generan 8 CSV (cuatro odometrías y cuatro comandos, sin CSV de LiDAR). Cada CSV de odometría incluye posición (m), orientación (rad/grados), velocidad (m/s), velocidad angular (rad/s), distancia acumulada (m) y tiempo. Los CSV de LiDAR guardan estadísticas por barrido; el ROSBAG conserva **todas las distancias de los rayos LiDAR**. Si necesitas cada rayo también en CSV, vuelve a ejecutar el exportador con --full-lidar (archivos mucho más grandes).
 
 Se producen tres gráficos PNG dentro de la carpeta CSV: trayectorias_4robots.png (las cuatro trayectorias X-Y), velocidades_4robots.png (velocidades respecto al tiempo) y orientacion_4robots.png (orientaciones respecto al tiempo). Si falta matplotlib, instala sudo apt install python3-matplotlib. Sube la carpeta rosbag terminada a la carpeta ROSBAG de Drive y los CSV y gráficos a CSV de Drive. **No subas estos datos grandes a GitHub**.
