@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
-# Capture the raw four-car Part 3 race on ORIGINAL Sepang (no static obstacles).
+# Capture four-car Part 3 runs on original Sepang OR the five-static-obstacle map.
 # Start after the simulator and BEFORE the timer and synchronized controllers.
 set -eo pipefail
 
 MODE="full"
-if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != "--light" ]; }; then
-  echo "Usage: bash scripts/record_part3_4cars.sh [--light]" >&2
-  echo "  Default: all 4 LiDAR + 4 odometry + 4 drive topics (12 total)." >&2
-  echo "  --light: 4 odometry + 4 drive topics only (8 total, no LiDAR)." >&2
-  exit 64
-fi
-if [ "$#" -eq 1 ]; then MODE="light"; fi
+TRACK="original"
+for arg in "$@"; do
+  case "$arg" in
+    --light) MODE="light" ;;
+    --five-obstacles) TRACK="five_obstacles" ;;
+    *)
+      echo "Usage: bash scripts/record_part3_4cars.sh [--light] [--five-obstacles]" >&2
+      echo "  Default: original Sepang, full 12-topic recording." >&2
+      echo "  --light: 8 topics (4 odometry + 4 drive), no LiDAR." >&2
+      echo "  --five-obstacles: Sepang with five static obstacles, saved separately." >&2
+      exit 64 ;;
+  esac
+done
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 WORKSPACE="$HOME/F1Tenth-4Cars"
@@ -26,10 +32,17 @@ source /opt/ros/humble/setup.bash
 source "$WORKSPACE/install/local_setup.bash"
 
 ACTIVE_MAP="$(ros2 param get /bridge map_path 2>&1 || true)"
-if ! printf '%s\n' "$ACTIVE_MAP" | grep -Eq '/Sepang_map[[:space:]]*$'; then
-  echo "ERROR: /bridge is not using ORIGINAL Sepang_map." >&2
+if [ "$TRACK" = "five_obstacles" ]; then
+  EXPECTED_MAP="Sepang_5obs_map"
+  RUN_ROOT="$REPO/results/part3_4cars_5obs"
+else
+  EXPECTED_MAP="Sepang_map"
+  RUN_ROOT="$REPO/results/part3_4cars_original"
+fi
+if ! printf '%s\n' "$ACTIVE_MAP" | grep -Eq "/$EXPECTED_MAP[[:space:]]*$"; then
+  echo "ERROR: /bridge map_path does not match the selected track ($EXPECTED_MAP)." >&2
   echo "Current ROS parameter: $ACTIVE_MAP" >&2
-  echo "Launch sim_4cars_original.yaml first. Do not record the five-obstacle test here." >&2
+  echo "Restart the simulator with the correct sim_4cars*.yaml configuration." >&2
   exit 2
 fi
 
@@ -42,11 +55,10 @@ for topic in /ego_racecar/odom /opp_racecar/odom /opp_racecar2/odom /opp_racecar
   fi
 done
 
-RUN_ROOT="$REPO/results/part3_4cars_original"
 RUN_DIR="$RUN_ROOT/$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$RUN_DIR"
 printf '%s\n' "$RUN_DIR" > "$RUN_ROOT/latest_run.txt"
-echo "=== PART 3: FOUR VEHICLES, ORIGINAL SEPANG ==="
+echo "=== PART 3: FOUR VEHICLES, $EXPECTED_MAP ==="
 echo "Active map: $ACTIVE_MAP"
 echo "Run directory: $RUN_DIR"
 echo "Mode: $MODE"
