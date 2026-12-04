@@ -560,6 +560,13 @@ Four CSV lap logs and `resumen_4cars.csv` are saved under `results/4cars_laps/<t
 ### Alternative run: original Sepang track (no static obstacles)
 
 
+#### 🎬 Project Part 3 — 4 vehicles without static obstacles (video evidence)
+
+[![Project Part 3 – Four vehicles on original Sepang without static obstacles](https://img.youtube.com/vi/hOhEfvmC-AA/hqdefault.jpg)](https://youtu.be/hOhEfvmC-AA)
+
+**[▶ Watch the Project Part 3 video on YouTube](https://youtu.be/hOhEfvmC-AA)** — Click the thumbnail to watch.
+
+
 **[▶ Video evidence supplied for the original-track experiment (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
 
 > Note: This is the same Drive file linked for the preceding four-car experiment. The linked recording has not been independently checked to distinguish the two track configurations.
