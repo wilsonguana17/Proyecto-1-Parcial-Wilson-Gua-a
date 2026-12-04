@@ -603,6 +603,8 @@ cd ~/Proyecto-1-Parcial-Wilson-Gua-a
 bash scripts/record_part3_4cars.sh
 ~~~
 
+**Lower-load recording recommended when RViz uses software rendering:** use `bash scripts/record_part3_4cars.sh --light` instead. This captures all four odometries and four drive topics (8 topics), **but not LiDAR**; the normal command above captures 12 topics including all four full LiDAR streams. Do not run both recorders at once.
+
 Keep this recording terminal open. Then start the existing lap timer and synchronized V3.9 gate in their respective terminals, as documented above. When the run ends, **press Ctrl+C in the recording terminal** to finalize its ROSBAG and metadata.yaml. The output is saved at results/part3_4cars_original/<timestamp>/rosbag/.
 
 **Optional real-time view — four odometry topics together:** In an additional terminal (simulator running):
@@ -628,6 +630,6 @@ python3 scripts/plot_part3_4cars_odometry.py "$RUN/CSV"
 ls "$RUN/CSV"
 ~~~
 
-Twelve CSV files are generated: odom_ego/opp1/opp2/opp3, scan_ego/opp1/opp2/opp3, and drive_ego/opp1/opp2/opp3. Each odometry CSV records position (m), heading (rad/degrees), velocity (m/s), yaw rate (rad/s), cumulative distance (m), and timestamps. LiDAR CSV files contain per-scan statistics; the raw ROSBAG preserves **all LiDAR rays**. To include every ray in the CSV too, re-run the exporter with --full-lidar (expect much larger files).
+Full-mode ROSBAG exports twelve CSV files: odom_ego/opp1/opp2/opp3, scan_ego/opp1/opp2/opp3, and drive_ego/opp1/opp2/opp3. Light-mode ROSBAG exports eight CSV files (four odometry and four drive; no scan CSV). Each odometry CSV records position (m), heading (rad/degrees), velocity (m/s), yaw rate (rad/s), cumulative distance (m), and timestamps. LiDAR CSV files contain per-scan statistics; the raw ROSBAG preserves **all LiDAR rays**. To include every ray in the CSV too, re-run the exporter with --full-lidar (expect much larger files).
 
 Three PNGs are generated in the same CSV folder: trayectorias_4robots.png (all four XY tracks), velocidades_4robots.png (speed vs time), and orientacion_4robots.png (heading vs time). If matplotlib is missing, install it with sudo apt install python3-matplotlib. Upload the finalized rosbag directory to the linked Drive ROSBAG folder, and CSV files + PNGs to the Drive CSV folder; **do not commit large datasets to GitHub**.
