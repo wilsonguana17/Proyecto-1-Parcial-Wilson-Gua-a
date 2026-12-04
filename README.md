@@ -484,14 +484,17 @@ To avoid false counts, a completed lap must satisfy the start-area rearming dist
 
 ## Part 3: Four autonomous cars
 
-### 🎬 Edited video — Four cars, Sepang with five static obstacles
+### 🎬 1. Original Sepang — four vehicles without static obstacles
 
-[![Watch the edited four-car Sepang race with five obstacles](https://img.youtube.com/vi/V8UXPjtvdic/hqdefault.jpg)](https://youtu.be/V8UXPjtvdic)
+[![Watch four vehicles on original Sepang without static obstacles](https://img.youtube.com/vi/VDkZ6miVLaA/hqdefault.jpg)](https://youtu.be/VDkZ6miVLaA)
 
-**[▶ Watch the edited demonstration on YouTube](https://youtu.be/V8UXPjtvdic)** — Click the thumbnail to play the video.
+**[▶ Watch the four-vehicle race without static obstacles on YouTube](https://youtu.be/VDkZ6miVLaA)**
 
+### 🎬 2. Sepang — four vehicles with five static obstacles
 
-**[▶ Watch the four-car 10-lap race recording (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
+[![Watch the edited four-vehicle race with five static obstacles](https://img.youtube.com/vi/V8UXPjtvdic/hqdefault.jpg)](https://youtu.be/V8UXPjtvdic)
+
+**[▶ Watch the edited five-obstacle race on YouTube](https://youtu.be/V8UXPjtvdic)**
 
 **Requirements:** Ubuntu 22.04, ROS 2 Humble, and the working four-agent `dev-humble` F1TENTH simulator in `~/F1Tenth-4Cars`. The simulator is a separate workspace; this repository contains the Sepang map, [V3.9 controller](controllers/gap_follow_sepang_v39.py), [four-car start gate](scripts/start_4cars_sync.py), [four-car lap timer](timing/lap_timer_sepang_4cars.py), and [setup helper](scripts/configure_sepang_4cars.py). Run the controller **only once through the gate**; do not start four extra controllers.
 
@@ -560,17 +563,6 @@ Four CSV lap logs and `resumen_4cars.csv` are saved under `results/4cars_laps/<t
 
 ### Alternative run: original Sepang track (no static obstacles)
 
-
-#### 🎬 Project Part 3 — 4 vehicles without static obstacles (video evidence)
-
-[![Project Part 3 – Four vehicles on original Sepang without static obstacles](https://img.youtube.com/vi/VDkZ6miVLaA/hqdefault.jpg)](https://youtu.be/VDkZ6miVLaA)
-
-**[▶ Watch the Project Part 3 video on YouTube](https://youtu.be/VDkZ6miVLaA)** — Click the thumbnail to watch.
-
-
-**[▶ Video evidence supplied for the original-track experiment (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
-
-> Note: This is the same Drive file linked for the preceding four-car experiment. The linked recording has not been independently checked to distinguish the two track configurations.
 
 To repeat the **same four-car, synchronized, ten-lap experiment** on the original map, generate a separate simulator config; the existing five-obstacle setup remains unchanged:
 
