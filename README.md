@@ -563,9 +563,9 @@ Four CSV lap logs and `resumen_4cars.csv` are saved under `results/4cars_laps/<t
 
 #### 🎬 Project Part 3 — 4 vehicles without static obstacles (video evidence)
 
-[![Project Part 3 – Four vehicles on original Sepang without static obstacles](https://img.youtube.com/vi/hOhEfvmC-AA/hqdefault.jpg)](https://youtu.be/hOhEfvmC-AA)
+[![Project Part 3 – Four vehicles on original Sepang without static obstacles](https://img.youtube.com/vi/VDkZ6miVLaA/hqdefault.jpg)](https://youtu.be/VDkZ6miVLaA)
 
-**[▶ Watch the Project Part 3 video on YouTube](https://youtu.be/hOhEfvmC-AA)** — Click the thumbnail to watch.
+**[▶ Watch the Project Part 3 video on YouTube](https://youtu.be/VDkZ6miVLaA)** — Click the thumbnail to watch.
 
 
 **[▶ Video evidence supplied for the original-track experiment (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
