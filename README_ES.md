@@ -552,6 +552,11 @@ Se generan cuatro CSV de vueltas y el archivo `resumen_4cars.csv` en `results/4c
 
 ### Prueba alternativa: Sepang original (sin obstáculos estáticos)
 
+
+**[▶ Evidencia en video proporcionada para la prueba en pista original (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
+
+> Nota: Es el mismo archivo de Drive enlazado en la prueba anterior de cuatro vehículos. No se ha verificado independientemente que la grabación corresponda a las dos configuraciones de pista.
+
 Para repetir **la misma carrera de cuatro carros, salida sincronizada y diez vueltas** en el mapa original, crea una configuración independiente; el mapa anterior de cinco obstáculos se conserva:
 
 ~~~bash
