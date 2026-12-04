@@ -9,7 +9,7 @@ This repository contains **Part 1 (one car)**, **Part 2 (two cars and five obsta
 
 ## 📦 ROSBAG and CSV datasets (Google Drive)
 
-The original ROS 2 recordings and exported CSV files for both experiments are stored in Google Drive, since the LiDAR datasets are too large for conventional Git hosting.
+The original ROS 2 recordings and exported CSV files are organized by project part in Google Drive, since the LiDAR datasets are too large for conventional Git hosting. The Part 3 folders have been created; its new ROSBAG and CSV files must be uploaded after recording the run.
 
 **[📂 Open the complete F1TENTH ROSBAG and CSV dataset](https://drive.google.com/drive/folders/1CUjisEyBILl4In-C4Yy8_Xs24bgN_pDS)**
 
@@ -17,8 +17,9 @@ The original ROS 2 recordings and exported CSV files for both experiments are st
 |---|---|---|
 | **Part 1 — original Sepang, no obstacles** | [Open ROSBAG folder](https://drive.google.com/drive/folders/1hCO6fNXVfoJPA19a9S6TPIwIv9XBfzCJ) | [Open CSV folder](https://drive.google.com/drive/folders/1tlukOU190m4xqttDeGW7VTc2KgRsNCzc) |
 | **Part 2 — five obstacles, two vehicles** | [Open ROSBAG folder](https://drive.google.com/drive/folders/11R60ocxo97vMolEIvtGHnTb9iTQGmV-x) | [Open CSV folder](https://drive.google.com/drive/folders/1LdSyq7ZuIHasoXsMaqI2xtHCLeXO5xvq) |
+| **Part 3 — four vehicles, original Sepang without static obstacles** | [Open ROSBAG folder](https://drive.google.com/drive/folders/1xHCg8b3SBPOJEP4od8gLM1YPtt_li4_J) | [Open CSV folder](https://drive.google.com/drive/folders/1TJxUpXgJVosmVAxef6sn0lCKtX7UXTpK) |
 
-**Topics:** Part 1 records `/scan`, `/ego_racecar/odom`, and `/drive`. Part 2 also records the opponent's `/opp_scan`, `/opp_racecar/odom`, and `/opp_drive`.
+**Topics:** Part 1 records `/scan`, `/ego_racecar/odom`, and `/drive`. Part 2 also records the opponent's `/opp_scan`, `/opp_racecar/odom`, and `/opp_drive`. Part 3 records 12 topics: four independent LiDAR scans, four odometries, and four Ackermann drive commands.
 
 
 ## 🎥 10-lap demonstration
@@ -591,3 +592,42 @@ ros2 launch f1tenth_gym_ros gym_bridge_launch.py \
 
 Then run the **same RViz, English four-car timer, and synchronized V3.9 gate** shown above, in that order. The other three cars remain moving obstacles; only the five added *static* obstacles are removed. Start the timer before pressing Enter on the gate. Results are written in a new `results/4cars_laps/<timestamp>/` folder. This alternative is an execution procedure, not a claimed race result.
 
+### Part 3 experimental data — ROSBAG, CSV and four-robot odometry
+
+Drive storage: [Part 3 folder](https://drive.google.com/drive/folders/1h3_oSARJh7m71EAcfqrBu2S0DDjJexAO) · [ROSBAG](https://drive.google.com/drive/folders/1xHCg8b3SBPOJEP4od8gLM1YPtt_li4_J) · [CSV](https://drive.google.com/drive/folders/1TJxUpXgJVosmVAxef6sn0lCKtX7UXTpK). These folders are ready; **data does not appear there until you upload a completed run**.
+
+**Terminal A — start recording before releasing the four cars:** After starting the original Sepang simulator and confirming that /bridge uses Sepang_map (not Sepang_5obs_map), run:
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+bash scripts/record_part3_4cars.sh
+~~~
+
+Keep this recording terminal open. Then start the existing lap timer and synchronized V3.9 gate in their respective terminals, as documented above. When the run ends, **press Ctrl+C in the recording terminal** to finalize its ROSBAG and metadata.yaml. The output is saved at results/part3_4cars_original/<timestamp>/rosbag/.
+
+**Optional real-time view — four odometry topics together:** In an additional terminal (simulator running):
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+source /opt/ros/humble/setup.bash
+source ~/F1Tenth-4Cars/install/local_setup.bash
+python3 scripts/monitor_part3_4cars_odometry.py
+~~~
+
+This read-only monitor shows the live X/Y position, yaw in degrees, and speed in m/s for EGO, OPP1, OPP2, and OPP3. It does not control any car.
+
+**After recording — export CSV and generate odometry plots:**
+
+~~~bash
+cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+source /opt/ros/humble/setup.bash
+source ~/F1Tenth-4Cars/install/local_setup.bash
+RUN="$(cat results/part3_4cars_original/latest_run.txt)"
+python3 scripts/export_part3_4cars_csv.py "$RUN/rosbag"
+python3 scripts/plot_part3_4cars_odometry.py "$RUN/CSV"
+ls "$RUN/CSV"
+~~~
+
+Twelve CSV files are generated: odom_ego/opp1/opp2/opp3, scan_ego/opp1/opp2/opp3, and drive_ego/opp1/opp2/opp3. Each odometry CSV records position (m), heading (rad/degrees), velocity (m/s), yaw rate (rad/s), cumulative distance (m), and timestamps. LiDAR CSV files contain per-scan statistics; the raw ROSBAG preserves **all LiDAR rays**. To include every ray in the CSV too, re-run the exporter with --full-lidar (expect much larger files).
+
+Three PNGs are generated in the same CSV folder: trayectorias_4robots.png (all four XY tracks), velocidades_4robots.png (speed vs time), and orientacion_4robots.png (heading vs time). If matplotlib is missing, install it with sudo apt install python3-matplotlib. Upload the finalized rosbag directory to the linked Drive ROSBAG folder, and CSV files + PNGs to the Drive CSV folder; **do not commit large datasets to GitHub**.
