@@ -18,6 +18,7 @@ Las grabaciones originales de ROS 2 y los archivos CSV están organizados por pa
 | **Parte 1 — Sepang original, sin obstáculos** | [Abrir carpeta ROSBAG](https://drive.google.com/drive/folders/1hCO6fNXVfoJPA19a9S6TPIwIv9XBfzCJ) | [Abrir carpeta CSV](https://drive.google.com/drive/folders/1tlukOU190m4xqttDeGW7VTc2KgRsNCzc) |
 | **Parte 2 — cinco obstáculos, dos vehículos** | [Abrir carpeta ROSBAG](https://drive.google.com/drive/folders/11R60ocxo97vMolEIvtGHnTb9iTQGmV-x) | [Abrir carpeta CSV](https://drive.google.com/drive/folders/1LdSyq7ZuIHasoXsMaqI2xtHCLeXO5xvq) |
 | **Parte 3 — cuatro vehículos, Sepang original sin obstáculos estáticos** | [Abrir carpeta ROSBAG](https://drive.google.com/drive/folders/1xHCg8b3SBPOJEP4od8gLM1YPtt_li4_J) | [Abrir carpeta CSV](https://drive.google.com/drive/folders/1TJxUpXgJVosmVAxef6sn0lCKtX7UXTpK) |
+| **Parte 3 — cuatro vehículos, Sepang con cinco obstáculos estáticos** | [Abrir carpeta ROSBAG](https://drive.google.com/drive/folders/1SxOAUjMHMnN3vQPA4CzuFYq9rbxXlNS2) | [Abrir carpeta CSV](https://drive.google.com/drive/folders/1DkinC8EfR567htaxTcwEurRcsu0pCk0m) |
 
 **Tópicos:** en la parte 1 se registran `/scan`, `/ego_racecar/odom` y `/drive`. En la parte 2 también se registran `/opp_scan`, `/opp_racecar/odom` y `/opp_drive` del segundo vehículo. En la parte 3 se registran 12 tópicos: cuatro LiDAR, cuatro odometrías y cuatro comandos de conducción Ackermann independientes.
 
@@ -583,6 +584,60 @@ ros2 launch f1tenth_gym_ros gym_bridge_launch.py \
 ~~~
 
 Después ejecuta **los mismos RViz, cronómetro de cuatro carros en inglés y sincronizador V3.9** indicados arriba, en ese orden. Los otros tres vehículos siguen siendo obstáculos *dinámicos*; solamente desaparecen los cinco obstáculos *estáticos* añadidos al mapa. Inicia el cronómetro antes de presionar Enter en el sincronizador. Los tiempos se guardarán en una nueva carpeta `results/4cars_laps/<fecha_hora>/`. Estos son pasos de ejecución, no resultados de una carrera ya realizada.
+
+### Parte 3 — grabación de cuatro carros con cinco obstáculos estáticos (modo ligero)
+
+Esta grabación es independiente de **Sepang original sin obstáculos**. **No vuelvas a ejecutar** `configure_sepang_4cars.py` si ya tienes el archivo `sim_4cars.yaml` que antes funcionó: ese configurador sobrescribe la configuración. Confirma que el archivo existente utilice `Sepang_5obs_map`.
+
+Creamos carpetas propias en Google Drive: [Parte 3 con cinco obstáculos](https://drive.google.com/drive/folders/1Qkh-XVySEgSysToPy2g2-_Q3gF2HvDuO) · [ROSBAG](https://drive.google.com/drive/folders/1SxOAUjMHMnN3vQPA4CzuFYq9rbxXlNS2) · [CSV](https://drive.google.com/drive/folders/1DkinC8EfR567htaxTcwEurRcsu0pCk0m). Las carpetas están listas, pero habrá que subirles los resultados al terminar.
+
+1. Cierra cualquier simulador o controlador anterior. En la **Terminal 1**, inicia la configuración existente con cinco obstáculos:
+   ~~~bash
+   cd ~/F1Tenth-4Cars
+   source /opt/ros/humble/setup.bash
+   source install/local_setup.bash
+   ros2 launch f1tenth_gym_ros gym_bridge_launch.py \
+     config:="$HOME/F1Tenth-4Cars/src/f1tenth_gym_ros/config/sim_4cars.yaml" \
+     num_agent:=4 open_foxglove:=false
+   ~~~
+2. En la **Terminal 2**, comprueba que `ros2 param get /bridge map_path` termine en `Sepang_5obs_map` y que `ros2 topic info /ego_racecar/odom -v` indique **Publisher count: 1**. Abre RViz con renderizado por software si vuelve el error de geometrías GLB:
+   ~~~bash
+   source /opt/ros/humble/setup.bash
+   source ~/F1Tenth-4Cars/install/local_setup.bash
+   LIBGL_ALWAYS_SOFTWARE=1 rviz2 -d ~/F1Tenth-4Cars/sepang_4cars.rviz
+   ~~~
+3. En la **Terminal 3**, inicia ROSBAG ligero (4 odometrías y 4 comandos de conducción, sin LiDAR):
+   ~~~bash
+   cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+   bash scripts/record_part3_4cars.sh --five-obstacles --light
+   ~~~
+   Guarda los datos en `results/part3_4cars_5obs/<fecha_hora>/rosbag/` sin mezclarlos con la prueba anterior.
+4. En la **Terminal 4**, inicia los cuatro cronómetros:
+   ~~~bash
+   cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+   source /opt/ros/humble/setup.bash
+   source ~/F1Tenth-4Cars/install/local_setup.bash
+   python3 timing/lap_timer_sepang_4cars.py
+   ~~~
+5. En la **Terminal 5**, inicia el sincronizador estable V3.9 y presiona Enter cuando aparezca `Ready 4/4`:
+   ~~~bash
+   cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+   source /opt/ros/humble/setup.bash
+   source ~/F1Tenth-4Cars/install/local_setup.bash
+   python3 scripts/start_4cars_sync.py --manual \
+     --ego-speed 8.0 --opp1-speed 5.0 \
+     --opp2-speed 5.5 --opp3-speed 6.0 --accel 2.5
+   ~~~
+   Al terminar la carrera, presiona Ctrl+C en la terminal ROSBAG para cerrar el registro. Exporta y grafica:
+   ~~~bash
+   cd ~/Proyecto-1-Parcial-Wilson-Gua-a
+   source /opt/ros/humble/setup.bash
+   source ~/F1Tenth-4Cars/install/local_setup.bash
+   RUN="$(cat results/part3_4cars_5obs/latest_run.txt)"
+   python3 scripts/export_part3_4cars_csv.py "$RUN/rosbag"
+   python3 scripts/plot_part3_4cars_odometry.py "$RUN/CSV"
+   ~~~
+   Comprueba los cuatro CSV de odometría y después sube `rosbag/` y `CSV/` a sus carpetas de Google Drive.
 
 ### Datos experimentales de la Parte 3 — ROSBAG, CSV y odometría de cuatro robots
 
