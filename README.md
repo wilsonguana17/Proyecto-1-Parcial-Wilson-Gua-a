@@ -483,6 +483,13 @@ To avoid false counts, a completed lap must satisfy the start-area rearming dist
 
 ## Part 3: Four autonomous cars
 
+### 🎬 Edited video — Four cars, Sepang with five static obstacles
+
+[![Watch the edited four-car Sepang race with five obstacles](https://img.youtube.com/vi/V8UXPjtvdic/hqdefault.jpg)](https://youtu.be/V8UXPjtvdic)
+
+**[▶ Watch the edited demonstration on YouTube](https://youtu.be/V8UXPjtvdic)** — Click the thumbnail to play the video.
+
+
 **[▶ Watch the four-car 10-lap race recording (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
 
 **Requirements:** Ubuntu 22.04, ROS 2 Humble, and the working four-agent `dev-humble` F1TENTH simulator in `~/F1Tenth-4Cars`. The simulator is a separate workspace; this repository contains the Sepang map, [V3.9 controller](controllers/gap_follow_sepang_v39.py), [four-car start gate](scripts/start_4cars_sync.py), [four-car lap timer](timing/lap_timer_sepang_4cars.py), and [setup helper](scripts/configure_sepang_4cars.py). Run the controller **only once through the gate**; do not start four extra controllers.
