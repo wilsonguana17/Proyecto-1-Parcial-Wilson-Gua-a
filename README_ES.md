@@ -497,6 +497,11 @@ Para evitar vueltas falsas, comprueba que el carro se aleje de la salida, recorr
 
 **[▶ Ver el video editado con cinco obstáculos en YouTube](https://youtu.be/V8UXPjtvdic)**
 
+**📦 Datos experimentales — 4 carros con 5 obstáculos estáticos:** [ROSBAG (Google Drive)](https://drive.google.com/drive/folders/1SxOAUjMHMnN3vQPA4CzuFYq9rbxXlNS2) · [8 archivos CSV de odometría y conducción (Google Drive)](https://drive.google.com/drive/folders/1DkinC8EfR567htaxTcwEurRcsu0pCk0m).
+
+> Verificación de carga: la carpeta CSV contiene 8 archivos de telemetría. En la carpeta ROSBAG aparece `metadata.yaml`, pero todavía no el archivo de datos `.db3`. Súbelo también para que el ROSBAG pueda utilizarse.
+
+
 **Requisitos:** Ubuntu 22.04, ROS 2 Humble y el simulador F1TENTH `dev-humble` de cuatro vehículos funcionando en `~/F1Tenth-4Cars`. El simulador es un workspace externo; este repositorio incluye el mapa de Sepang, el [controlador V3.9](controllers/gap_follow_sepang_v39.py), el [sincronizador de cuatro carros](scripts/start_4cars_sync.py), el [cronómetro en inglés](timing/lap_timer_sepang_4cars.py) y el [configurador](scripts/configure_sepang_4cars.py). Ejecuta los controladores **solamente mediante el sincronizador**, no en cuatro terminales adicionales.
 
 **Paso 1 — Preparar el mapa y la configuración de cuatro vehículos (solo una vez):**
@@ -589,7 +594,7 @@ Después ejecuta **los mismos RViz, cronómetro de cuatro carros en inglés y si
 
 Esta grabación es independiente de **Sepang original sin obstáculos**. **No vuelvas a ejecutar** `configure_sepang_4cars.py` si ya tienes el archivo `sim_4cars.yaml` que antes funcionó: ese configurador sobrescribe la configuración. Confirma que el archivo existente utilice `Sepang_5obs_map`.
 
-Creamos carpetas propias en Google Drive: [Parte 3 con cinco obstáculos](https://drive.google.com/drive/folders/1Qkh-XVySEgSysToPy2g2-_Q3gF2HvDuO) · [ROSBAG](https://drive.google.com/drive/folders/1SxOAUjMHMnN3vQPA4CzuFYq9rbxXlNS2) · [CSV](https://drive.google.com/drive/folders/1DkinC8EfR567htaxTcwEurRcsu0pCk0m). Las carpetas están listas, pero habrá que subirles los resultados al terminar.
+Creamos carpetas propias en Google Drive: [Parte 3 con cinco obstáculos](https://drive.google.com/drive/folders/1Qkh-XVySEgSysToPy2g2-_Q3gF2HvDuO) · [ROSBAG](https://drive.google.com/drive/folders/1SxOAUjMHMnN3vQPA4CzuFYq9rbxXlNS2) · [CSV](https://drive.google.com/drive/folders/1DkinC8EfR567htaxTcwEurRcsu0pCk0m). Los ocho CSV de telemetría ligera ya están disponibles en Drive. En la carpeta ROSBAG aparece `metadata.yaml`, pero falta subir el archivo `.db3` de la grabación para poder leer o reproducir el ROSBAG.
 
 1. Cierra cualquier simulador o controlador anterior. En la **Terminal 1**, inicia la configuración existente con cinco obstáculos:
    ~~~bash
