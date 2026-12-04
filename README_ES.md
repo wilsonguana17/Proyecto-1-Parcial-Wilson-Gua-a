@@ -483,6 +483,13 @@ Para evitar vueltas falsas, comprueba que el carro se aleje de la salida, recorr
 
 ## Parte 3: Cuatro vehículos autónomos
 
+### 🎬 Video editado — Cuatro carros, Sepang con cinco obstáculos estáticos
+
+[![Ver la carrera editada de cuatro carros en Sepang con cinco obstáculos](https://img.youtube.com/vi/V8UXPjtvdic/hqdefault.jpg)](https://youtu.be/V8UXPjtvdic)
+
+**[▶ Ver la demostración editada en YouTube](https://youtu.be/V8UXPjtvdic)** — Haz clic en la miniatura para reproducir el video.
+
+
 **[▶ Ver la grabación de la carrera de cuatro vehículos y 10 vueltas (Google Drive)](https://drive.google.com/file/d/1zZVRZWNYxjG9jV11BY2MzXIGYurwQpB7/view?usp=sharing)**
 
 **Requisitos:** Ubuntu 22.04, ROS 2 Humble y el simulador F1TENTH `dev-humble` de cuatro vehículos funcionando en `~/F1Tenth-4Cars`. El simulador es un workspace externo; este repositorio incluye el mapa de Sepang, el [controlador V3.9](controllers/gap_follow_sepang_v39.py), el [sincronizador de cuatro carros](scripts/start_4cars_sync.py), el [cronómetro en inglés](timing/lap_timer_sepang_4cars.py) y el [configurador](scripts/configure_sepang_4cars.py). Ejecuta los controladores **solamente mediante el sincronizador**, no en cuatro terminales adicionales.
